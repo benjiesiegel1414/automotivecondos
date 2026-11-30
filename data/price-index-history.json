@@ -2,11 +2,11 @@
  "snapshots": [
   {
    "month": "2026-11",
-   "n": 278,
+   "n": 286,
    "median": 261950,
-   "newMedian": 259900,
-   "resaleMedian": 275000,
-   "communities": 656,
+   "newMedian": 261950,
+   "resaleMedian": 265500,
+   "communities": 673,
    "states": {
     "CA": {
      "n": 8,
@@ -17,8 +17,8 @@
      "median": 479500
     },
     "TX": {
-     "n": 17,
-     "median": 475000
+     "n": 19,
+     "median": 465000
     },
     "SC": {
      "n": 7,
@@ -45,7 +45,7 @@
      "median": 248000
     },
     "ID": {
-     "n": 5,
+     "n": 7,
      "median": 245000
     },
     "MI": {
@@ -77,8 +77,8 @@
      "median": 120000
     },
     "IN": {
-     "n": 7,
-     "median": 103000
+     "n": 8,
+     "median": 101500
     }
    }
   }
