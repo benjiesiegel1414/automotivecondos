@@ -687,9 +687,48 @@ ${ld({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement"
       <div class="lst-price">${fmtListPrice(l)}</div>
     </div>
     <div class="lst-gallery${photos.length===1?' one':''}">
-      ${photos.slice(0,5).map((p,i)=>`<a href="../${p}" target="_blank" rel="noopener" class="g${i}" style="background-image:url('../${p}')" aria-label="Photo ${i+1}"></a>`).join('')}
+      ${photos.slice(0,5).map((p,i)=>`<a href="../${p}" data-lb="${i}" class="g${i}" style="background-image:url('../${p}')" aria-label="View photo ${i+1} of ${photos.length}"></a>`).join('')}
+      ${photos.length > 1 ? `<button type="button" class="lb-all" data-lb="0">&#9638; See all ${photos.length} photos</button>` : ''}
     </div>
-    ${photos.length > 5 ? `<p class="meta" style="font-size:13px;margin-top:6px">${photos.length} photos · <a href="../${photos[5]}" target="_blank" rel="noopener">see more</a></p>` : ''}
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+      <div class="lb-top"><span class="lb-count" id="lb-count"></span><button type="button" class="lb-x" id="lb-x" aria-label="Close">&times;</button></div>
+      <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous photo">&#8249;</button>
+      <img id="lb-img" alt="">
+      <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next photo">&#8250;</button>
+    </div>
+    <style>
+      .lst-gallery{position:relative}
+      .lst-gallery a{cursor:zoom-in}
+      .lb-all{position:absolute;right:12px;bottom:12px;background:#fff;color:#111;border:0;border-radius:10px;padding:9px 14px;font:700 14px/1 inherit;font-family:inherit;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;z-index:2}
+      .lb{position:fixed;inset:0;z-index:9999;background:#0b0d12;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+      .lb[hidden]{display:none}
+      .lb img{max-width:calc(100vw - 140px);max-height:calc(100vh - 110px);object-fit:contain;border-radius:6px;user-select:none}
+      .lb-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:#fff;font-weight:700}
+      .lb-x{background:none;border:0;color:#fff;font-size:40px;line-height:1;cursor:pointer;padding:0 6px}
+      .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font-size:36px;line-height:48px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+      .lb-nav:hover{background:#fff}
+      .lb-prev{left:20px}.lb-next{right:20px}
+      @media(max-width:700px){.lb img{max-width:100vw;max-height:calc(100vh - 140px);border-radius:0}.lb-nav{width:42px;height:42px;font-size:30px;line-height:38px;top:auto;bottom:24px;transform:none}.lb-prev{left:calc(50% - 56px)}.lb-next{right:calc(50% - 56px)}}
+    </style>
+    <script>
+    (function(){
+      var P=${JSON.stringify(photos.map(p=>'../'+p))},i=0,lb=document.getElementById('lb'),img=document.getElementById('lb-img'),ct=document.getElementById('lb-count'),last=null;
+      function show(n){i=(n+P.length)%P.length;img.src=P[i];img.alt='Photo '+(i+1)+' of '+P.length;ct.textContent=(i+1)+' / '+P.length;
+        [i+1,i-1].forEach(function(k){var x=new Image();x.src=P[(k+P.length)%P.length]})}
+      function open(n){last=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';show(n);document.getElementById('lb-next').focus()}
+      function close(){lb.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+      document.querySelectorAll('[data-lb]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(+a.getAttribute('data-lb'))})});
+      document.getElementById('lb-prev').onclick=function(e){e.stopPropagation();show(i-1)};
+      document.getElementById('lb-next').onclick=function(e){e.stopPropagation();show(i+1)};
+      document.getElementById('lb-x').onclick=close;
+      lb.addEventListener('click',function(e){if(e.target===lb)close()});
+      document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='ArrowRight')show(i+1);else if(e.key==='ArrowLeft')show(i-1);else if(e.key==='Escape')close()});
+      var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+      lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));sx=null});
+      if(P.length<2){document.getElementById('lb-prev').style.display='none';document.getElementById('lb-next').style.display='none'}
+    })();
+    </script>
+    ${photos.length > 5 ? `<p class="meta" style="font-size:13px;margin-top:6px">${photos.length} photos · <a href="../${photos[5]}" data-lb="5">see all</a></p>` : ''}
     <div class="detail-cols">
       <div class="detail-main">
         <div class="grid c3 lst-specs">${specs.map(x=>`<div class="card"><div class="meta">${x[0]}</div><div style="font-weight:800;font-size:17px">${esc(x[1])}</div></div>`).join('')}</div>
