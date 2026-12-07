@@ -84,31 +84,31 @@
   },
   {
    "month": "2026-12",
-   "n": 281,
-   "median": 265000,
-   "newMedian": 265000,
+   "n": 286,
+   "median": 269000,
+   "newMedian": 269000,
    "resaleMedian": 275000,
-   "communities": 662,
+   "communities": 691,
    "states": {
     "CA": {
-     "n": 8,
-     "median": 668500
+     "n": 9,
+     "median": 606000
     },
     "IL": {
      "n": 4,
      "median": 479500
     },
     "TX": {
-     "n": 19,
-     "median": 465000
-    },
-    "SC": {
-     "n": 7,
-     "median": 395000
+     "n": 20,
+     "median": 453750
     },
     "FL": {
-     "n": 47,
+     "n": 49,
      "median": 390000
+    },
+    "SC": {
+     "n": 8,
+     "median": 382000
     },
     "KS": {
      "n": 6,
