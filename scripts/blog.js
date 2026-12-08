@@ -652,14 +652,14 @@ html: ``
 slug: "trackside-garage-condos",
 tag: "Guides",
 title: "Trackside Garage Condos: Every Racetrack Car Condo Community in America (2026)",
-desc: "All 33 trackside garage condo communities in the US: racetrack and motor club garages, prices from $225K to $1.25M, and what to know before buying.",
+desc: "All 32 trackside garage condo communities in the US: racetrack and motor club garages, prices from $225K to $1.25M, and what to know before buying.",
 date: 'November 9, 2026',
-teaser: "We checked all 558 communities in our directory and found 33 genuinely tied to a racetrack. Here is every one, what it costs, and how ownership works.",
+teaser: "We checked all 558 communities in our directory and found 32 genuinely tied to a racetrack. Here is every one, what it costs, and how ownership works.",
 faq: [
-["What is a trackside garage condo?", "A trackside garage condo is a privately owned or leased garage on the grounds of a racetrack, road course or private motorsports club, or very close to one, so the owner can store a car and drive it on the circuit. AutomotiveCondos.com counts 33 such communities in 21 states as of November 2026."],
+["What is a trackside garage condo?", "A trackside garage condo is a privately owned or leased garage on the grounds of a racetrack, road course or private motorsports club, or very close to one, so the owner can store a car and drive it on the circuit. AutomotiveCondos.com counts 32 such communities in 21 states as of November 2026."],
 ["Do I need a club membership to use the track if I buy a trackside garage?", "Often, yes. At many motor clubs the garage and the driving rights are separate: you buy or lease the garage and pay an initiation fee and dues for track access. At some clubs membership is limited to garage owners, and at others the membership is the main product and real estate is optional. Always read the membership agreement alongside the condo documents."],
 ["How much do race track garage condos cost?", "Among the 8 trackside communities that publish a price, entry points range from $225K at Atlanta Motorsports Park to $1.25M at T11 Car Condos at COTA, with most between about $378K and $495K. Most clubs price on inquiry, and membership fees and dues are usually extra."],
-["Which state has the most trackside garage condo communities?", "Florida leads with 5 trackside communities, followed by Texas with 4 and North Carolina with 3. California, Michigan and Virginia have 2 each, and 15 other states have one."],
+["Which state has the most trackside garage condo communities?", "Florida and Texas lead with 4 trackside communities each, followed by North Carolina with 3. California, Michigan and Virginia have 2 each, and 15 other states have one."],
 ["Does my car insurance cover driving at a track day?", "Usually not. Standard auto and most collector car policies exclude on track use, so you need separate track day coverage for the car, plus a property and liability policy for the garage. Some tracks also require garage tenants to carry liability coverage naming the track as additional insured."]
 ],
 html: ``

@@ -901,21 +901,6 @@
    "priceLow": 220000
   },
   {
-   "name": "Circuit Florida Car Condos",
-   "city": "Auburndale",
-   "state": "FL",
-   "status": "Selling",
-   "units": 75,
-   "priceNote": "~$475K–$1.8M",
-   "lat": 28.07,
-   "lng": -81.79,
-   "offer": "buy",
-   "slug": "circuit-florida-car-condos-fl",
-   "website": "https://circuitflorida.com",
-   "track": true,
-   "priceLow": 475000
-  },
-  {
    "name": "Bonita Breeze Auto Condos",
    "city": "Bonita Springs",
    "state": "FL",

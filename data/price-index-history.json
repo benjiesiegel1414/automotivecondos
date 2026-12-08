@@ -84,11 +84,11 @@
   },
   {
    "month": "2026-12",
-   "n": 286,
+   "n": 285,
    "median": 269000,
-   "newMedian": 269000,
+   "newMedian": 267000,
    "resaleMedian": 275000,
-   "communities": 691,
+   "communities": 690,
    "states": {
     "CA": {
      "n": 9,
@@ -103,7 +103,7 @@
      "median": 453750
     },
     "FL": {
-     "n": 49,
+     "n": 48,
      "median": 390000
     },
     "SC": {
