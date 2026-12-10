@@ -14,6 +14,8 @@ const LOGO = `<svg width="30" height="26" viewBox="0 0 70 60" aria-hidden="true"
 
 function page({title, desc, canonical, body, depth}) {
   const p = depth ? '../' : '';
+  // keep titles short enough to show in Google: drop the brand suffix when it would be cut off
+  if (title.length > 65 && title.endsWith(' | AutomotiveCondos.com')) title = title.slice(0, -' | AutomotiveCondos.com'.length);
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -132,6 +134,7 @@ function ld(obj){ return '<script type="application/ld+json">' + JSON.stringify(
 // --- researched details + "best of" rankings ---
 const DET = fs.existsSync(path.join(ROOT,'data','details.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT,'data','details.json'),'utf8')) : {details:{}};
 const DETAILS = DET.details || {};
+const PI_STATES = (()=>{ try { const h=JSON.parse(fs.readFileSync(path.join(ROOT,'data','price-index-history.json'),'utf8')).snapshots; return h[h.length-1].states||{}; } catch(e){ return {}; } })();
 const BEST = fs.existsSync(path.join(ROOT,'data','best.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT,'data','best.json'),'utf8')).pages : [];
 const BY_SLUG = {}; DATA.communities.forEach(c=>{ BY_SLUG[c.slug]=c; });
 const BEST_RANK = {}; const BEST_BY_STATE = {};
@@ -798,7 +801,7 @@ ${ld({"@context":"https://schema.org","@type":"FAQPage","mainEntity":b.faq.map(f
     <div class="bh-kicker">2026 Rankings · Updated ${esc(DET.checked||'2026')}</div>
     <h1>${esc(b.h1)}</h1>
     <p class="bh-lede">${esc(b.intro)}</p>
-    <div class="bh-stats"><div><strong>${total}</strong><span>${stName} communities tracked</span></div><div><strong>${picks.length}</strong><span>Picks, each for a different buyer</span></div><div><strong>${picks.filter(x=>x.d.sources).length}</strong><span>Picks with sourced specs</span></div></div>
+    <div class="bh-stats"><div><strong>${total}</strong><span>${stName} communities tracked</span></div><div><strong>${picks.length}</strong><span>Picks, each for a different buyer</span></div>${picks.filter(x=>x.d.sources).length ? `<div><strong>${picks.filter(x=>x.d.sources).length}</strong><span>Picks with sourced specs</span></div>` : (PI_STATES[b.state] ? `<div><strong>$${Math.round(PI_STATES[b.state].median/1000)}K</strong><span>Median entry price (Price Index)</span></div>` : '')}</div>
   </div>
 </section>
 <section class="block" style="padding-top:10px">
