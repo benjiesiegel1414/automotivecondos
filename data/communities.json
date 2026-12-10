@@ -3065,13 +3065,13 @@
    "state": "NC",
    "status": "Selling",
    "units": null,
-   "priceNote": "From $360K",
+   "priceNote": "$345K–$715K new; resales from ~$295K",
    "website": "https://www.thegaragesatlkn.com",
    "lat": 35.58,
    "lng": -80.81,
    "offer": "buy",
    "slug": "the-garages-at-lkn-nc",
-   "priceLow": 360000
+   "priceLow": 295000
   },
   {
    "name": "Carolina Exotic Car Club",
@@ -5516,7 +5516,7 @@
    "city": "Phoenix",
    "state": "AZ",
    "status": "Planned",
-   "units": null,
+   "units": 26,
    "priceNote": "Inquire",
    "website": null,
    "lat": 33.5,
@@ -6534,13 +6534,13 @@
    "state": "WI",
    "status": "Selling",
    "units": 30,
-   "priceNote": "~$200K",
+   "priceNote": "$189.9K–$580K",
    "website": null,
    "lat": 44.95,
    "lng": -92.74,
    "offer": "buy",
    "slug": "troy-condo-garages-wi",
-   "priceLow": 200000
+   "priceLow": 189900
   },
   {
    "name": "St Croix Garage Condos",
