@@ -4,6 +4,8 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
+// project community coords onto the site map (needs d3-geo from npm install; keeps the last data/map-xy.json otherwise)
+try { require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'project.mjs')], { stdio: 'inherit' }); } catch (e) { console.log('Map coords: kept existing data/map-xy.json (run npm install to refresh)'); }
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'communities.json'), 'utf8'));
 
 const STATE_NAMES = {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
@@ -57,7 +59,8 @@ ${body}
       </div>
       <div>
         <h4>Marketplace</h4>
-        <a href="${p}map">Map</a>
+        <a href="${p}map">Map &amp; Search</a>
+        <a href="/car-condos-near/">Car Condos Near Me</a>
         <a href="${p}states">Browse by State</a>
         <a href="${p}list-your-condo">List Your Condo</a>
         <a href="/advertise">Advertise</a>
@@ -147,6 +150,11 @@ function sourcesHtml(d){
   return (d.sources&&d.sources.length) ? `<p class="src-note">Sources: ${d.sources.map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener nofollow">${esc(x[0])}</a>`).join(' · ')}. Last checked ${esc(DET.checked||'2026')}.</p>` : '';
 }
 
+// --- search + map page, finder data, metro hub pages ---
+const HUBS = require('./finder-hubs')({ ROOT, DATA, DETAILS, STATE_NAMES, page, esc, slug, ld, cityByKey, cleanCity, BEST_BY_STATE, STATE_GUIDES, PI_STATES });
+const nearestHub = (la, lo) => { let best=null, bd=1e9; for (const h of HUBS.hubs) { const r=Math.PI/180, x=Math.sin((h.lat-la)*r/2)**2+Math.cos(la*r)*Math.cos(h.lat*r)*Math.sin((h.lng-lo)*r/2)**2, d=7917.6*Math.asin(Math.sqrt(x)); if (d<bd){bd=d;best=h;} } return bd<=50 ? best : null; };
+const hubPills = (st, pre) => (HUBS.hubsByState[st]||[]).map(h=>`<a class="pill" href="${pre}car-condos-near/${h.key}">Car condos near ${esc(h.city)} <span style="color:var(--muted);font-weight:500">(${h.n50} within 50 mi)</span></a>`).join('');
+
 // --- states index ---
 const indexCards = states.map(st => {
   const list = byState[st];
@@ -170,6 +178,8 @@ fs.writeFileSync(path.join(ROOT, 'states.html'), page({
     <h1 style="margin-top:10px">Car Condos <span class="blue">by State</span></h1>
     <p style="color:var(--muted);max-width:640px">Every car condo community in our national directory, organized by state. Updated ${DATA.updated}.</p>
     <div class="grid c3" style="margin-top:26px">${indexCards}</div>
+    <div class="sec-head" style="margin-top:40px"><h2 style="font-size:22px">Car condos near major cities</h2><div class="sub"><a href="car-condos-near/">All ${HUBS.hubs.length} metro areas →</a></div></div>
+    <div style="margin-top:12px">${HUBS.hubs.slice(0,24).map(h=>`<a class="pill" href="car-condos-near/${h.key}">Near ${esc(h.city)}, ${h.st} <span style="color:var(--muted);font-weight:500">(${h.n50})</span></a>`).join('')}</div>
     <div class="sec-head" style="margin-top:40px"><h2 style="font-size:22px">Popular car condo cities</h2></div>
     <div style="margin-top:12px">${cityPages.slice(0,40).map(cp=>`<a class="pill" href="cities/${cp.slug}">${esc(cp.city)}, ${cp.st} <span style="color:var(--muted);font-weight:500">(${cp.list.length})</span></a>`).join('')}</div>
     <div class="sec-head" style="margin-top:40px"><h2 style="font-size:22px">Best car condos by state</h2></div>
@@ -201,7 +211,8 @@ for (const st of states) {
     ${ld({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://automotivecondos.com/"},{"@type":"ListItem","position":2,"name":"By State","item":"https://automotivecondos.com/states"},{"@type":"ListItem","position":3,"name":name,"item":`https://automotivecondos.com/states/${slug(name)}`}]})}
     ${ld({"@context":"https://schema.org","@type":"ItemList","name":`Car condo communities in ${name}`,"numberOfItems":list.length,"itemListElement":list.map((c,i)=>({"@type":"ListItem","position":i+1,"url":`https://automotivecondos.com/communities/${c.slug}`,"name":c.name}))})}
     <div style="margin:18px 0 10px">${[...new Set(cities.map(cleanCity))].map(c=>{const cp=cityByKey[c+'|'+st]; return cp ? `<a class="pill" href="../cities/${cp.slug}">${esc(c)} <span style="color:var(--muted);font-weight:500">(${cp.list.length})</span></a>` : `<span class="pill" style="cursor:default">${esc(c)}</span>`;}).join('')}</div>
-    <p style="font-size:14px;margin:0 0 14px">${byState[st].length >= 5 ? `<a href="../for-sale/garage-condos-for-sale-${slug(name)}">${name} garage condos for sale →</a> · ` : ''}${STATE_GUIDES[st] ? `<a href="../blog/${STATE_GUIDES[st]}">${name} market guide →</a> · ` : ''}<a href="../car-condos-for-rent">Car condos for rent →</a> · <a href="../price-index">Price index →</a></p>
+    ${hubPills(st,'../') ? `<div style="margin:0 0 6px">${hubPills(st,'../')}</div>` : ''}
+    <p style="font-size:14px;margin:0 0 14px"><a href="../map?st=${st}">See ${name} on the map with filters →</a> · ${byState[st].length >= 5 ? `<a href="../for-sale/garage-condos-for-sale-${slug(name)}">${name} garage condos for sale →</a> · ` : ''}${STATE_GUIDES[st] ? `<a href="../blog/${STATE_GUIDES[st]}">${name} market guide →</a> · ` : ''}<a href="../car-condos-for-rent">Car condos for rent →</a> · <a href="../price-index">Price index →</a></p>
     ${BEST_BY_STATE[st] ? `<a class="best-banner" href="../best/${BEST_BY_STATE[st].slug}"><span class="bb-tag">Ranked</span><span class="bb-txt"><strong>The ${BEST_BY_STATE[st].picks.length} best car condos in ${name}</strong> Specs, ceilings, prices and amenities compared</span><span class="bb-go">See the list →</span></a>` : ''}
     ${unitSection(LISTINGS.filter(l=>l.state===st), '../', `Units for sale &amp; rent in ${name}`)}
     <div class="dir-filters" id="dir-filters" style="margin-top:${LISTINGS.some(l=>l.state===st)?'26px':'0'}">
@@ -394,7 +405,7 @@ for (const c of DATA.communities) {
 
         <h2>The ${stName} market at a glance</h2>
         <ul class="feat-list ctx">${ctx.map(x=>`<li>${x}</li>`).join('')}</ul>
-        <p style="font-size:14px"><a href="../states/${slug(stName)}">Browse every ${stName} community →</a> · <a href="../map">See the national map →</a></p>
+        <p style="font-size:14px">${(()=>{const hb=nearestHub(c.lat,c.lng); return hb?`<a href="../car-condos-near/${hb.key}">Compare car condos near ${esc(hb.city)} →</a> · `:'';})()}<a href="../states/${slug(stName)}">Browse every ${stName} community →</a> · <a href="../map">See the national map →</a></p>
 
         <h2>Frequently asked questions</h2>
         ${faqs.map(f=>`<h3 class="faq-q">${esc(f[0])}</h3><p>${esc(f[1])}</p>`).join('')}
@@ -534,7 +545,7 @@ ${ld({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faqs.map(f=
 
     ${nearby.length ? `<div class="sec-head" style="margin-top:30px"><h2 style="font-size:20px">More ${stName} car condo cities</h2></div>
     <div style="margin-top:10px">${nearby.map(x=>`<a class="pill" href="${x.slug}">${esc(x.city)} <span style="color:var(--muted);font-weight:500">(${x.list.length})</span></a>`).join('')}</div>` : ''}
-    <p style="font-size:14px;margin-top:14px"><a href="../states/${slug(stName)}">All ${stName} car condos →</a>${STATE_GUIDES[cp.st] ? ` · <a href="../blog/${STATE_GUIDES[cp.st]}">${stName} market guide →</a>` : ''} · <a href="../map">National map →</a></p>
+    <p style="font-size:14px;margin-top:14px">${(()=>{const hb=nearestHub(cp.list[0].lat,cp.list[0].lng); return hb?`<a href="../car-condos-near/${hb.key}">All ${hb.n50} car condos near ${esc(hb.city)} →</a> · `:'';})()}<a href="../states/${slug(stName)}">All ${stName} car condos →</a>${STATE_GUIDES[cp.st] ? ` · <a href="../blog/${STATE_GUIDES[cp.st]}">${stName} market guide →</a>` : ''} · <a href="../map">National map →</a></p>
   </div>
 </section>
 <section class="cta-band">
@@ -966,7 +977,7 @@ ${ld({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(f=>
 }
 
 // --- sitemap ---
-const urls = ['price-index.html', 'best/', ...BEST.map(b=>`best/${b.slug}.html`), ...LISTINGS.map(l=>`listings/${l.pageSlug}.html`), 'submit-listing.html', 'car-condos-for-rent.html', ...saleStates.map(st=>`for-sale/${saleSlug(st)}.html`),'', 'map.html', 'states.html', 'blog.html', 'about.html', 'list-your-condo.html', 'advertise',
+const urls = [...HUBS.urls, 'price-index.html', 'best/', ...BEST.map(b=>`best/${b.slug}.html`), ...LISTINGS.map(l=>`listings/${l.pageSlug}.html`), 'submit-listing.html', 'car-condos-for-rent.html', ...saleStates.map(st=>`for-sale/${saleSlug(st)}.html`),'', 'map.html', 'states.html', 'blog.html', 'about.html', 'list-your-condo.html', 'advertise',
   ...fs.readdirSync(path.join(ROOT,'blog')).filter(f=>f.endsWith('.html')).map(f=>'blog/'+f),
   ...states.map(st=>`states/${slug(STATE_NAMES[st])}.html`),
   ...DATA.communities.map(c=>`communities/${c.slug}.html`),

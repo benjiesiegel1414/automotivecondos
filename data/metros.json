@@ -1,0 +1,473 @@
+{
+ "_note": "Metro centers (downtown lat/lng) for the /car-condos-near hub pages and the map Near filter. A metro gets a hub page when 5+ communities are within 50 miles.",
+ "metros": [
+  {
+   "city": "Dallas",
+   "st": "TX",
+   "lat": 32.7767,
+   "lng": -96.797
+  },
+  {
+   "city": "Fort Worth",
+   "st": "TX",
+   "lat": 32.7555,
+   "lng": -97.3308
+  },
+  {
+   "city": "Houston",
+   "st": "TX",
+   "lat": 29.7604,
+   "lng": -95.3698
+  },
+  {
+   "city": "Austin",
+   "st": "TX",
+   "lat": 30.2672,
+   "lng": -97.7431
+  },
+  {
+   "city": "San Antonio",
+   "st": "TX",
+   "lat": 29.4241,
+   "lng": -98.4936
+  },
+  {
+   "city": "Phoenix",
+   "st": "AZ",
+   "lat": 33.4484,
+   "lng": -112.074
+  },
+  {
+   "city": "Scottsdale",
+   "st": "AZ",
+   "lat": 33.4942,
+   "lng": -111.9261
+  },
+  {
+   "city": "Tucson",
+   "st": "AZ",
+   "lat": 32.2226,
+   "lng": -110.9747
+  },
+  {
+   "city": "Lake Havasu City",
+   "st": "AZ",
+   "lat": 34.4839,
+   "lng": -114.3225
+  },
+  {
+   "city": "Denver",
+   "st": "CO",
+   "lat": 39.7392,
+   "lng": -104.9903
+  },
+  {
+   "city": "Colorado Springs",
+   "st": "CO",
+   "lat": 38.8339,
+   "lng": -104.8214
+  },
+  {
+   "city": "Fort Collins",
+   "st": "CO",
+   "lat": 40.5853,
+   "lng": -105.0844
+  },
+  {
+   "city": "Minneapolis",
+   "st": "MN",
+   "lat": 44.9778,
+   "lng": -93.265
+  },
+  {
+   "city": "Chicago",
+   "st": "IL",
+   "lat": 41.8781,
+   "lng": -87.6298
+  },
+  {
+   "city": "Milwaukee",
+   "st": "WI",
+   "lat": 43.0389,
+   "lng": -87.9065
+  },
+  {
+   "city": "Madison",
+   "st": "WI",
+   "lat": 43.0731,
+   "lng": -89.4012
+  },
+  {
+   "city": "Green Bay",
+   "st": "WI",
+   "lat": 44.5133,
+   "lng": -88.0133
+  },
+  {
+   "city": "Detroit",
+   "st": "MI",
+   "lat": 42.3314,
+   "lng": -83.0458
+  },
+  {
+   "city": "Grand Rapids",
+   "st": "MI",
+   "lat": 42.9634,
+   "lng": -85.6681
+  },
+  {
+   "city": "Columbus",
+   "st": "OH",
+   "lat": 39.9612,
+   "lng": -82.9988
+  },
+  {
+   "city": "Cincinnati",
+   "st": "OH",
+   "lat": 39.1031,
+   "lng": -84.512
+  },
+  {
+   "city": "Cleveland",
+   "st": "OH",
+   "lat": 41.4993,
+   "lng": -81.6944
+  },
+  {
+   "city": "Indianapolis",
+   "st": "IN",
+   "lat": 39.7684,
+   "lng": -86.1581
+  },
+  {
+   "city": "Kansas City",
+   "st": "MO",
+   "lat": 39.0997,
+   "lng": -94.5786
+  },
+  {
+   "city": "Wichita",
+   "st": "KS",
+   "lat": 37.6872,
+   "lng": -97.3301
+  },
+  {
+   "city": "Oklahoma City",
+   "st": "OK",
+   "lat": 35.4676,
+   "lng": -97.5164
+  },
+  {
+   "city": "Tulsa",
+   "st": "OK",
+   "lat": 36.154,
+   "lng": -95.9928
+  },
+  {
+   "city": "Omaha",
+   "st": "NE",
+   "lat": 41.2565,
+   "lng": -95.9345
+  },
+  {
+   "city": "Des Moines",
+   "st": "IA",
+   "lat": 41.5868,
+   "lng": -93.625
+  },
+  {
+   "city": "St. Louis",
+   "st": "MO",
+   "lat": 38.627,
+   "lng": -90.1994
+  },
+  {
+   "city": "Nashville",
+   "st": "TN",
+   "lat": 36.1627,
+   "lng": -86.7816
+  },
+  {
+   "city": "Knoxville",
+   "st": "TN",
+   "lat": 35.9606,
+   "lng": -83.9207
+  },
+  {
+   "city": "Atlanta",
+   "st": "GA",
+   "lat": 33.749,
+   "lng": -84.388
+  },
+  {
+   "city": "Charlotte",
+   "st": "NC",
+   "lat": 35.2271,
+   "lng": -80.8431
+  },
+  {
+   "city": "Raleigh",
+   "st": "NC",
+   "lat": 35.7796,
+   "lng": -78.6382
+  },
+  {
+   "city": "Greenville",
+   "st": "SC",
+   "lat": 34.8526,
+   "lng": -82.394
+  },
+  {
+   "city": "Charleston",
+   "st": "SC",
+   "lat": 32.7765,
+   "lng": -79.9311
+  },
+  {
+   "city": "Myrtle Beach",
+   "st": "SC",
+   "lat": 33.6891,
+   "lng": -78.8867
+  },
+  {
+   "city": "Miami",
+   "st": "FL",
+   "lat": 25.7617,
+   "lng": -80.1918
+  },
+  {
+   "city": "Fort Lauderdale",
+   "st": "FL",
+   "lat": 26.1224,
+   "lng": -80.1373
+  },
+  {
+   "city": "West Palm Beach",
+   "st": "FL",
+   "lat": 26.7153,
+   "lng": -80.0534
+  },
+  {
+   "city": "Naples",
+   "st": "FL",
+   "lat": 26.142,
+   "lng": -81.7948
+  },
+  {
+   "city": "Fort Myers",
+   "st": "FL",
+   "lat": 26.6406,
+   "lng": -81.8723
+  },
+  {
+   "city": "Sarasota",
+   "st": "FL",
+   "lat": 27.3364,
+   "lng": -82.5307
+  },
+  {
+   "city": "Tampa",
+   "st": "FL",
+   "lat": 27.9506,
+   "lng": -82.4572
+  },
+  {
+   "city": "Orlando",
+   "st": "FL",
+   "lat": 28.5383,
+   "lng": -81.3792
+  },
+  {
+   "city": "Jacksonville",
+   "st": "FL",
+   "lat": 30.3322,
+   "lng": -81.6557
+  },
+  {
+   "city": "Daytona Beach",
+   "st": "FL",
+   "lat": 29.2108,
+   "lng": -81.0228
+  },
+  {
+   "city": "Pensacola",
+   "st": "FL",
+   "lat": 30.4213,
+   "lng": -87.2169
+  },
+  {
+   "city": "Las Vegas",
+   "st": "NV",
+   "lat": 36.1699,
+   "lng": -115.1398
+  },
+  {
+   "city": "Reno",
+   "st": "NV",
+   "lat": 39.5296,
+   "lng": -119.8138
+  },
+  {
+   "city": "Salt Lake City",
+   "st": "UT",
+   "lat": 40.7608,
+   "lng": -111.891
+  },
+  {
+   "city": "St. George",
+   "st": "UT",
+   "lat": 37.0965,
+   "lng": -113.5684
+  },
+  {
+   "city": "Boise",
+   "st": "ID",
+   "lat": 43.615,
+   "lng": -116.2023
+  },
+  {
+   "city": "Coeur d'Alene",
+   "st": "ID",
+   "lat": 47.6777,
+   "lng": -116.7805
+  },
+  {
+   "city": "Seattle",
+   "st": "WA",
+   "lat": 47.6062,
+   "lng": -122.3321
+  },
+  {
+   "city": "Spokane",
+   "st": "WA",
+   "lat": 47.6588,
+   "lng": -117.426
+  },
+  {
+   "city": "Portland",
+   "st": "OR",
+   "lat": 45.5152,
+   "lng": -122.6784
+  },
+  {
+   "city": "Bend",
+   "st": "OR",
+   "lat": 44.0582,
+   "lng": -121.3153
+  },
+  {
+   "city": "Los Angeles",
+   "st": "CA",
+   "lat": 34.0522,
+   "lng": -118.2437
+  },
+  {
+   "city": "San Diego",
+   "st": "CA",
+   "lat": 32.7157,
+   "lng": -117.1611
+  },
+  {
+   "city": "Palm Springs",
+   "st": "CA",
+   "lat": 33.8303,
+   "lng": -116.5453
+  },
+  {
+   "city": "San Francisco",
+   "st": "CA",
+   "lat": 37.7749,
+   "lng": -122.4194
+  },
+  {
+   "city": "Sacramento",
+   "st": "CA",
+   "lat": 38.5816,
+   "lng": -121.4944
+  },
+  {
+   "city": "New York",
+   "st": "NY",
+   "lat": 40.7128,
+   "lng": -74.006
+  },
+  {
+   "city": "Boston",
+   "st": "MA",
+   "lat": 42.3601,
+   "lng": -71.0589
+  },
+  {
+   "city": "Philadelphia",
+   "st": "PA",
+   "lat": 39.9526,
+   "lng": -75.1652
+  },
+  {
+   "city": "Washington",
+   "st": "DC",
+   "lat": 38.9072,
+   "lng": -77.0369
+  },
+  {
+   "city": "Pittsburgh",
+   "st": "PA",
+   "lat": 40.4406,
+   "lng": -79.9959
+  },
+  {
+   "city": "Albuquerque",
+   "st": "NM",
+   "lat": 35.0844,
+   "lng": -106.6504
+  },
+  {
+   "city": "Billings",
+   "st": "MT",
+   "lat": 45.7833,
+   "lng": -108.5007
+  },
+  {
+   "city": "Fargo",
+   "st": "ND",
+   "lat": 46.8772,
+   "lng": -96.7898
+  },
+  {
+   "city": "Sioux Falls",
+   "st": "SD",
+   "lat": 43.5446,
+   "lng": -96.7311
+  },
+  {
+   "city": "Anchorage",
+   "st": "AK",
+   "lat": 61.2181,
+   "lng": -149.9003
+  },
+  {
+   "city": "Birmingham",
+   "st": "AL",
+   "lat": 33.5186,
+   "lng": -86.8104
+  },
+  {
+   "city": "Little Rock",
+   "st": "AR",
+   "lat": 34.7465,
+   "lng": -92.2896
+  },
+  {
+   "city": "Louisville",
+   "st": "KY",
+   "lat": 38.2527,
+   "lng": -85.7585
+  },
+  {
+   "city": "Richmond",
+   "st": "VA",
+   "lat": 37.5407,
+   "lng": -77.436
+  }
+ ]
+}

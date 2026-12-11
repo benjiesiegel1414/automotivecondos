@@ -50,7 +50,8 @@ ${body}
       </div>
       <div>
         <h4>Marketplace</h4>
-        <a href="${p}map">Map</a>
+        <a href="${p}map">Map &amp; Search</a>
+        <a href="/car-condos-near/">Car Condos Near Me</a>
         <a href="${p}states">Browse by State</a>
         <a href="${p}list-your-condo">List Your Condo</a>
         <a href="/advertise">Advertise</a>

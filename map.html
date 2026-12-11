@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Car Condo Map — Every Community in America | AutomotiveCondos.com</title>
-<meta name="description" content="Interactive map of every car condo community in the United States. Click any state to see every community, filter for sale or for rent.">
+<title>Car Condo Map: Search &amp; Filter 690 Communities</title>
+<meta name="description" content="Search every car condo and garage condo community in the US on one map. Filter by price, status, size, rentals, track access and RV space, or sort by distance from you.">
 <link rel="canonical" href="https://automotivecondos.com/map">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,48 +30,28 @@
   </div>
 </header>
 
-<section class="block">
+<section class="map-hero">
   <div class="wrap">
-    <h1>The Car Condo <span class="blue">Map</span></h1>
-    <p style="color:var(--muted);max-width:680px">Every community we track, shaded by how many each state has. Hover for the count, click a state to see every offer in it.</p>
-    <div class="map-controls" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0">
-      <select id="f-status" class="field" style="width:auto;margin:0" aria-label="Filter by status">
-        <option value="">All statuses</option>
-        <option>Selling</option>
-        <option>Resale only</option>
-        <option>Under construction</option>
-        <option>Planned</option>
-        <option>Established</option>
-      </select>
-      <select id="f-offer" class="field" style="width:auto;margin:0" aria-label="Buy or rent">
-        <option value="">Buy &amp; Rent</option>
-        <option value="buy">For Sale</option>
-        <option value="rent">For Rent</option>
-      </select>
-      <select id="f-price" class="field" style="width:auto;margin:0" aria-label="Price">
-        <option value="">Any price</option>
-        <option value="0-150000">Under $150K</option>
-        <option value="150000-300000">$150K–$300K</option>
-        <option value="300000-500000">$300K–$500K</option>
-        <option value="500000-1000000">$500K–$1M</option>
-        <option value="1000000-1e12">$1M+</option>
-      </select>
-      <select id="f-size" class="field" style="width:auto;margin:0" aria-label="Community size">
-        <option value="">Any size</option>
-        <option value="0-39">Boutique (under 40 units)</option>
-        <option value="40-100">Mid-size (40–100)</option>
-        <option value="101-100000">Large (100+)</option>
-      </select>
-      <label class="chk" style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;cursor:pointer"><input type="checkbox" id="f-track" style="accent-color:#0054A6"> Track access</label>
-    </div>
-    <div class="map-flex">
-      <div class="acmap-col"><div id="usmap"></div></div>
-      <div class="acmap-side" id="state-panel"></div>
-    </div>
-    <p style="font-size:13px;color:var(--muted);margin-top:16px">Missing a community? <a href="mailto:contact@automotivecondos.com">Tell us</a> · Selling or renting out a unit? <a href="list-your-condo">Get a featured listing</a></p>
+    <h1>Find a <span class="blue">car condo</span></h1>
+    <p>Every community we track, on one map. Filter by price, status, size and more, or sort by distance from you.</p>
   </div>
 </section>
-
+<section class="block fx-section" style="padding-top:18px">
+  <div class="wrap">
+    <div class="fx" data-finder data-mode="map" data-base="" data-metros='[["anchorage-ak","Anchorage","AK",61.2181,-149.9003,112.3,544.3],["atlanta-ga","Atlanta","GA",33.749,-84.388,715,405.1],["austin-tx","Austin","TX",30.2672,-97.7431,463.9,497.4],["boise-id","Boise","ID",43.615,-116.2023,170.1,157.7],["charleston-sc","Charleston","SC",32.7765,-79.9311,801.3,414.9],["charlotte-nc","Charlotte","NC",35.2271,-80.8431,775.3,362.4],["chicago-il","Chicago","IL",41.8781,-87.6298,638.2,226.1],["cleveland-oh","Cleveland","OH",41.4993,-81.6944,738.3,222.8],["coeur-d-alene-id","Coeur d&#39;Alene","ID",47.6777,-116.7805,180.9,65.7],["colorado-springs-co","Colorado Springs","CO",38.8339,-104.8214,343.8,294.8],["columbus-oh","Columbus","OH",39.9612,-82.9988,721.4,260.8],["dallas-tx","Dallas","TX",32.7767,-96.797,482.9,440.5],["denver-co","Denver","CO",39.7392,-104.9903,342.8,273.9],["detroit-mi","Detroit","MI",42.3314,-83.0458,713.2,207.2],["fargo-nd","Fargo","ND",46.8772,-96.7898,485.7,118.5],["fort-collins-co","Fort Collins","CO",40.5853,-105.0844,343.1,254.4],["fort-lauderdale-fl","Fort Lauderdale","FL",26.1224,-80.1373,822.5,564.4],["fort-myers-fl","Fort Myers","FL",26.6406,-81.8723,785.6,558.4],["fort-worth-tx","Fort Worth","TX",32.7555,-97.3308,472.8,440.9],["grand-rapids-mi","Grand Rapids","MI",42.9634,-85.6681,668.3,198.2],["green-bay-wi","Green Bay","WI",44.5133,-88.0133,626.8,166.8],["greenville-sc","Greenville","SC",34.8526,-82.394,748.4,375.2],["houston-tx","Houston","TX",29.7604,-95.3698,510.4,509.2],["indianapolis-in","Indianapolis","IN",39.7684,-86.1581,667.8,271.8],["jacksonville-fl","Jacksonville","FL",30.3322,-81.6557,777.4,475.2],["kansas-city-mo","Kansas City","MO",39.0997,-94.5786,522.8,295.7],["lake-havasu-city-az","Lake Havasu City","AZ",34.4839,-114.3225,160.2,368.9],["las-vegas-nv","Las Vegas","NV",36.1699,-115.1398,153,328.1],["los-angeles-ca","Los Angeles","CA",34.0522,-118.2437,86.8,363.1],["madison-wi","Madison","WI",43.0731,-89.4012,606.7,201.2],["miami-fl","Miami","FL",25.7617,-80.1918,822.7,572.5],["minneapolis-mn","Minneapolis","MN",44.9778,-93.265,541.9,161],["naples-fl","Naples","FL",26.142,-81.7948,788.8,569.3],["orlando-fl","Orlando","FL",28.5383,-81.3792,789,514.6],["palm-springs-ca","Palm Springs","CA",33.8303,-116.5453,116.6,375.1],["phoenix-az","Phoenix","AZ",33.4484,-112.074,197.2,399.8],["san-antonio-tx","San Antonio","TX",29.4241,-98.4936,448.7,516.3],["sarasota-fl","Sarasota","FL",27.3364,-82.5307,770,544.8],["scottsdale-az","Scottsdale","AZ",33.4942,-111.9261,200.2,399.2],["spokane-wa","Spokane","WA",47.6588,-117.426,171.1,63.9],["st-george-ut","St. George","UT",37.0965,-113.5684,184.9,312.8],["tampa-fl","Tampa","FL",27.9506,-82.4572,769.5,530.9],["west-palm-beach-fl","West Palm Beach","FL",26.7153,-80.0534,822,550.9],["wichita-ks","Wichita","KS",37.6872,-97.3301,474.4,328.1]]'>
+  <aside class="fx-aside" aria-label="Filters"><noscript><p class="fx-hint">Turn on JavaScript to filter and sort.</p></noscript></aside>
+  <div class="fx-main"><div class="fx-list"></div></div>
+</div>
+  </div>
+</section>
+<section class="block" style="padding-top:10px">
+  <div class="wrap">
+    <h2 style="font-size:22px">Car condos near major cities</h2>
+    <div style="margin-top:12px"><a class="pill" href="car-condos-near/denver-co">Near Denver, CO <span style="color:var(--muted);font-weight:500">(46)</span></a><a class="pill" href="car-condos-near/phoenix-az">Near Phoenix, AZ <span style="color:var(--muted);font-weight:500">(44)</span></a><a class="pill" href="car-condos-near/scottsdale-az">Near Scottsdale, AZ <span style="color:var(--muted);font-weight:500">(44)</span></a><a class="pill" href="car-condos-near/fort-myers-fl">Near Fort Myers, FL <span style="color:var(--muted);font-weight:500">(44)</span></a><a class="pill" href="car-condos-near/naples-fl">Near Naples, FL <span style="color:var(--muted);font-weight:500">(32)</span></a><a class="pill" href="car-condos-near/minneapolis-mn">Near Minneapolis, MN <span style="color:var(--muted);font-weight:500">(29)</span></a><a class="pill" href="car-condos-near/dallas-tx">Near Dallas, TX <span style="color:var(--muted);font-weight:500">(28)</span></a><a class="pill" href="car-condos-near/sarasota-fl">Near Sarasota, FL <span style="color:var(--muted);font-weight:500">(28)</span></a><a class="pill" href="car-condos-near/fort-worth-tx">Near Fort Worth, TX <span style="color:var(--muted);font-weight:500">(23)</span></a><a class="pill" href="car-condos-near/lake-havasu-city-az">Near Lake Havasu City, AZ <span style="color:var(--muted);font-weight:500">(23)</span></a><a class="pill" href="car-condos-near/fort-collins-co">Near Fort Collins, CO <span style="color:var(--muted);font-weight:500">(19)</span></a><a class="pill" href="car-condos-near/houston-tx">Near Houston, TX <span style="color:var(--muted);font-weight:500">(18)</span></a><a class="pill" href="car-condos-near/tampa-fl">Near Tampa, FL <span style="color:var(--muted);font-weight:500">(18)</span></a><a class="pill" href="car-condos-near/grand-rapids-mi">Near Grand Rapids, MI <span style="color:var(--muted);font-weight:500">(16)</span></a><a class="pill" href="car-condos-near/coeur-d-alene-id">Near Coeur d'Alene, ID <span style="color:var(--muted);font-weight:500">(14)</span></a><a class="pill" href="car-condos-near/west-palm-beach-fl">Near West Palm Beach, FL <span style="color:var(--muted);font-weight:500">(13)</span></a><a class="pill" href="car-condos-near/spokane-wa">Near Spokane, WA <span style="color:var(--muted);font-weight:500">(13)</span></a><a class="pill" href="car-condos-near/charlotte-nc">Near Charlotte, NC <span style="color:var(--muted);font-weight:500">(11)</span></a><a class="pill" href="car-condos-near/">All 44 metro areas →</a></div>
+    <p class="meta" style="margin-top:12px">Missing a community? <a href="mailto:contact@automotivecondos.com">Tell us</a> · Selling or renting out a unit? <a href="list-your-condo">Get a featured listing</a></p>
+  </div>
+</section>
+<script src="assets/finder.js" defer></script>
 <footer class="site">
   <div class="wrap">
     <div class="cols">
@@ -81,7 +61,8 @@
       </div>
       <div>
         <h4>Marketplace</h4>
-        <a href="map">Map</a>
+        <a href="map">Map &amp; Search</a>
+        <a href="/car-condos-near/">Car Condos Near Me</a>
         <a href="states">Browse by State</a>
         <a href="list-your-condo">List Your Condo</a>
         <a href="/advertise">Advertise</a>
@@ -91,6 +72,9 @@
         <a href="blog">Blog</a>
         <a href="blog/what-is-a-car-condo">What Is a Car Condo?</a>
         <a href="blog/car-condo-cost-guide">Cost Guide</a>
+        <a href="/price-index">Car Condo Price Index</a>
+        <a href="best/best-car-condos-texas">Best Car Condos in Texas</a>
+        <a href="/best/">Best Car Condos by State</a>
       </div>
       <div>
         <h4>Company</h4>
@@ -101,13 +85,5 @@
     <div class="fine">© 2026 AutomotiveCondos.com · All information deemed reliable but not guaranteed. Verify details with each community or developer.</div>
   </div>
 </footer>
-
-<script src="assets/usmap.js"></script>
-<script>
-ACMap.init({map:'usmap', panel:'state-panel', statusSel:'f-status', offerSel:'f-offer', priceSel:'f-price', sizeSel:'f-size', trackSel:'f-track', base:''});
-document.getElementById('f-status').addEventListener('change', function(){ACMap.refresh();});
-document.getElementById('f-offer').addEventListener('change', function(){ACMap.refresh();});
-['f-price','f-size','f-track'].forEach(function(id){document.getElementById(id).addEventListener('change', function(){ACMap.refresh();});});
-</script>
 </body>
 </html>
