@@ -5,7 +5,8 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 // project community coords onto the site map (needs d3-geo from npm install; keeps the last data/map-xy.json otherwise)
-try { require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'project.mjs')], { stdio: 'inherit' }); } catch (e) { console.log('Map coords: kept existing data/map-xy.json (run npm install to refresh)'); }
+{ const cp = require('child_process'), run = () => cp.execFileSync(process.execPath, [path.join(__dirname, 'project.mjs')], { stdio: 'inherit' });
+  try { run(); } catch (e) { try { cp.execSync('npm install --silent', { cwd: ROOT, stdio: 'ignore' }); run(); } catch (e2) { console.log('Map coords: kept existing data/map-xy.json (run npm install to refresh)'); } } }
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'communities.json'), 'utf8'));
 
 const STATE_NAMES = {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
