@@ -84,11 +84,11 @@
   },
   {
    "month": "2026-12",
-   "n": 285,
-   "median": 269000,
-   "newMedian": 265000,
+   "n": 293,
+   "median": 259900,
+   "newMedian": 259000,
    "resaleMedian": 275000,
-   "communities": 690,
+   "communities": 703,
    "states": {
     "CA": {
      "n": 9,
@@ -127,16 +127,16 @@
      "median": 248000
     },
     "ID": {
-     "n": 7,
-     "median": 245000
-    },
-    "MN": {
-     "n": 17,
-     "median": 230000
+     "n": 8,
+     "median": 247500
     },
     "MI": {
      "n": 12,
      "median": 223950
+    },
+    "MN": {
+     "n": 24,
+     "median": 195000
     },
     "ND": {
      "n": 4,
