@@ -699,6 +699,22 @@ faq: [
 html: ``
 },
 {
+slug: "luxury-car-condos",
+tag: "Pricing",
+title: "Luxury Car Condos: The 25 Most Expensive in America (2026)",
+desc: "The 25 most expensive luxury car condos in America, from $1.4M motor clubs to Naples collector suites. 46 communities start at $500K+. See prices and amenities.",
+date: 'December 22, 2026',
+teaser: "46 car condo communities start at $500K or more, and 6 start at $1M+. Here are the 25 most expensive and what the money buys.",
+faq: [
+["What is the most expensive car condo in America?", "As of December 2026, the highest starting prices in our directory are about $1.4M at Grand Prix Auto Club Torrance in California (units up to $3.2M) and P1 Motor Club in Port St. Lucie, Florida. Some individual suites at Finish Line Auto Club in Costa Mesa reach about $3.5M."],
+["How much does a luxury car condo cost?", "Of the 316 communities in our directory that publish pricing, 46 start at $500,000 or more and 6 start at $1 million or more. The national median starting price is about $258K."],
+["Where are the most luxury car condos?", "Florida has the most by far: 19 of the 46 communities starting at $500K or more, led by Naples. California, Texas and Arizona follow."],
+["What do you get in a luxury car condo?", "Typically bigger units of 1,500 to 3,000+ sq ft, tall ceilings for lifts, private HVAC, staffed or app-controlled security, fire suppression, and a members clubhouse with a lounge, bar or racing simulator. The top communities include private racetracks."],
+["Is a luxury car condo a good investment?", "It depends on how much you will use it. A luxury car condo costs dues, insurance and taxes every year and does not pay income, so it makes the most sense if you value the club, security and community. Check resale history and what the dues cover before you buy."]
+],
+html: ``
+},
+{
 slug: "cheapest-car-condos",
 tag: "Pricing",
 title: "Cheapest Car Condos in America (2026): 25 Under $100K",
