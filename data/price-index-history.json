@@ -84,15 +84,15 @@
   },
   {
    "month": "2026-12",
-   "n": 316,
-   "median": 257500,
-   "newMedian": 259000,
-   "resaleMedian": 256000,
-   "communities": 750,
+   "n": 324,
+   "median": 255000,
+   "newMedian": 256000,
+   "resaleMedian": 247000,
+   "communities": 761,
    "states": {
     "CA": {
-     "n": 9,
-     "median": 606000
+     "n": 10,
+     "median": 668500
     },
     "IL": {
      "n": 4,
@@ -122,13 +122,17 @@
      "n": 8,
      "median": 260000
     },
-    "ID": {
-     "n": 8,
-     "median": 247500
-    },
     "WA": {
      "n": 19,
      "median": 246000
+    },
+    "ID": {
+     "n": 9,
+     "median": 245000
+    },
+    "WY": {
+     "n": 4,
+     "median": 240500
     },
     "MI": {
      "n": 14,
@@ -139,7 +143,7 @@
      "median": 204900
     },
     "MN": {
-     "n": 24,
+     "n": 25,
      "median": 195000
     },
     "OH": {
@@ -155,8 +159,8 @@
      "median": 120000
     },
     "IA": {
-     "n": 6,
-     "median": 117500
+     "n": 9,
+     "median": 115000
     },
     "IN": {
      "n": 9,
